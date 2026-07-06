@@ -1,0 +1,230 @@
+:root {
+    --primary: #8B5A2B;
+    --secondary: #F5F5DC;
+    --dark: #332211;
+    --light: #FFFFFF;
+    --whatsapp: #25D366;
+    --whatsapp-hover: #128C7E;
+    --email: #007BFF;
+    --email-hover: #0056b3;
+    --pdf: #6c757d;
+    --pdf-hover: #5a6268;
+    --danger: #dc3545;
+    --danger-hover: #bd2130;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--secondary);
+    color: var(--dark);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-style: italic;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: var(--light);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+h2, h3 {
+    color: var(--primary);
+    margin-top: 0;
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+button {
+    width: 100%;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.btn-main { background-color: var(--primary); }
+.btn-main:hover { background-color: #6F4621; }
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-whatsapp { background-color: var(--whatsapp); }
+.btn-whatsapp:hover { background-color: var(--whatsapp-hover); }
+
+.btn-email { background-color: var(--email); }
+.btn-email:hover { background-color: var(--email-hover); }
+
+.btn-pdf {
+    background-color: var(--pdf);
+    margin-top: 15px;
+}
+.btn-pdf:hover { background-color: var(--pdf-hover); }
+
+.btn-danger {
+    background-color: var(--danger);
+    margin-top: 10px;
+}
+.btn-danger:hover { background-color: var(--danger-hover); }
+
+.table-container {
+    overflow-x: auto;
+    max-height: 250px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th.num, td.num {
+    text-align: right;
+}
+
+th {
+    background-color: #f8f9fa;
+    position: sticky;
+    top: 0;
+}
+
+.total-section {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 20px 0;
+}
+
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS PARA GENERAR EL PDF (REGLAS DE IMPRESIÓN)
+   ========================================================================== */
+@media print {
+    body {
+        background-color: #fff !important;
+        color: #000 !important;
+        padding: 0;
+    }
+    
+    .card:first-child, 
+    hr, 
+    h3, 
+    .form-group, 
+    .actions-grid, 
+    .btn-pdf,
+    .btn-danger {
+        display: none !important;
+    }
+
+    .grid {
+        display: block !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+    }
+
+    h1 {
+        font-size: 24pt !important;
+        margin-top: 0;
+    }
+
+    .subtitle {
+        font-size: 12pt !important;
+        margin-bottom: 40px !important;
+    }
+
+    table {
+        width: 100% !important;
+        margin-top: 20px;
+    }
+
+    th {
+        background-color: #f2f2f2 !important;
+        color: #000 !important;
+        border-bottom: 2px solid #000 !important;
+    }
+
+    td {
+        border-bottom: 1px solid #ccc !important;
+        font-size: 12pt !important;
+    }
+
+    .total-section {
+        font-size: 16pt !important;
+        border-top: 2px dashed #000 !important;
+        margin-top: 30px;
+    }
+}
